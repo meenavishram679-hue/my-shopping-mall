@@ -251,6 +251,8 @@ function renderShops(){
 }
 function renderAll(){renderShops();renderProducts();renderList()}
 function toggleLanguage(){english=!english;applyText();renderAll();renderCategories()}
+applyText();renderAll();renderCategories();
+  
   
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
