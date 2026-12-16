@@ -210,7 +210,9 @@ function save(){try{localStorage.setItem("mbs_list",JSON.stringify(list))}catch(
 const $=id=>document.getElementById(id), t=k=>labels[english?"en":"hi"][k];
 const title=b=>english?b.en:b.hi, desc=b=>english?b.aen:b.ahi;
 const q=b=>encodeURIComponent(title(b)+" "+desc(b));
-const amazon=b=>"https://amazon.in"+q(b)+"&tag=mybookshop07-21";
+const amazon=b=>"https://www."+"amazon.in/s"+"?k="+q(b)+"&tag=mybookshop07-21";
+  
+  
 const flipkart=b=>"https://www.flipkart.com/search?q="+q(b);
 function renderCategories(){
  $("categories").innerHTML=categories.map(c=>`<button class="${activeCategory===c?"active":""}" onclick="setCategory('${c}')">${english?c:catHi[c]}</button>`).join("");
@@ -243,12 +245,13 @@ function applyText(){
  $("paymentNote").textContent=t("note")+t("aff");
 }
 function renderShops(){
- const term=$("search").value.trim().toLowerCase();
- const shown=shops.filter(s=>(s[0]+" "+s[1]).toLowerCase().includes(term))
-}$("shops").innerHTML=shown.map(s=>{const kw=encodeURIComponent(english?s[1]:s[0]);return `<div class="shop"><div class="si">${s[2]}</div><div class="sn">${english?s[1]:s[0]}</div><div class="mini"><a class="amazon-link" href="https://amazon.in{kw}&tag=mybookshop07-21" target="_blank" rel="noopener">Amazon</a><a class="flipkart-link" href="https://flipkart.com{kw}" target="_blank" rel="noopener">Flipkart</a></div></div>`;}).join("");
-function renderAll(){renderShops();renderProducts()}
-function toggleLanguage(){english=!english;applyText();renderAll();renderCategories();renderList()}
-applyText();renderAll();renderCategories();renderList();
+  const term=$("search").value.trim().toLowerCase();
+  const shown=shops.filter(s=>(s[0]+" "+s[1]).toLowerCase().includes(term));
+  $("shops").innerHTML=shown.map(s=>{const kw=encodeURIComponent(english?s[1]:s[0]);const u="https://www."+"amazon.in/s"+"?k="+kw+"&tag=mybookshop07-21";const f="https://www.flipkart."+"com/search?q="+kw;return `<div class="shop"><div class="si">${s[2]}</div><div class="sn">${english?s[1]:s[0]}</div><div class="mini"><a class="amazon-link" href="${u}" target="_blank" rel="noopener">Amazon</a><a class="flipkart-link" href="${f}" target="_blank" rel="noopener">Flipkart</a></div></div>`;}).join("");
+}
+function renderAll(){renderShops();renderProducts();renderList()}
+function toggleLanguage(){english=!english;applyText();renderAll();renderCategories()}
+  
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
