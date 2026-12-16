@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#172d46">
+<meta name="description" content="हिंदी और English में shopping categories और books खोजें। Amazon और Flipkart पर search करें।">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shopping Mall">
+<title>My Shopping Mall | All India Online Shopping</title>
+<meta name="claude:search" content="A bilingual Hindi and English shopping directory with 39 product categories such as mobiles, fashion, grocery and home, plus a catalog of 100 well-known books. Visitors tap a category or search for a book, save books to a personal list, share it on WhatsApp, and open the search on Amazon or Flipkart. It resembles a simple deals and product discovery site.">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#222;--muted:#626b75;--brand:#172d46;--chip:#e3e8ef;--chipText:#172d46;--active:#172d46;--line:#eee;--cover:#e8eef5;--dbg:#fce5e5;--dtx:#9d2222;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#1a2430;--text:#e8edf3;--muted:#9aa7b5;--chip:#263445;--chipText:#dce6f0;--active:#3b82c4;--line:#2a3644;--cover:#223245;--dbg:#3a1f1f;--dtx:#ffb4b4;color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0f1620;--card:#1a2430;--text:#e8edf3;--muted:#9aa7b5;--chip:#263445;--chipText:#dce6f0;--active:#3b82c4;--line:#2a3644;--cover:#223245;--dbg:#3a1f1f;--dtx:#ffb4b4;color-scheme:dark;}
+*{box-sizing:border-box}html{background:var(--brand)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#172d46;color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px}.header-actions{display:flex;gap:8px}
+button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700;font-family:inherit}
+.lang{background:#fff;color:#172d46}.cart-btn{background:#ffc857;color:#172d46}
+.hero{padding:30px 5%;background:linear-gradient(120deg,#23476b,#172d46);color:#fff}
+.hero h2{font-size:28px;margin:0 0 8px}.hero p{margin:0 0 12px}
+#search{width:min(100%,520px);padding:13px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#222}
+main{padding:22px 5%}.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.categories button{background:var(--chip);color:var(--chipText);white-space:nowrap}.categories button.active{background:var(--active);color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.product,.cart-panel{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 2px 10px #0000000d}
+.book-cover{min-height:150px;border-radius:4px 10px 10px 4px;border-left:8px solid #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 10px;text-align:center;margin-bottom:10px;color:#172d46;box-shadow:2px 3px 8px #0003}.book-cover .ce{font-size:34px}.book-cover h3{margin:0;font-size:15px;line-height:1.3;color:#172d46}
+.product h3{margin:4px 0;font-size:16px}.book-desc{font-size:13px;color:var(--muted);line-height:1.45;min-height:20px;margin:6px 0}
+.add{background:var(--active);color:#fff;width:100%}.add.on{background:#1c9b5b}
+.buy-links{display:flex;gap:8px;margin-top:8px}
+.buy-links a,.mini a{flex:1;text-align:center;text-decoration:none;border-radius:8px;padding:9px 6px;font-size:13px;font-weight:700}
+.amazon-link{background:#ffd36a;color:#222}.flipkart-link{background:#2874f0;color:#fff}
+.cart-panel{margin-top:24px}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mini{display:flex;gap:6px}.mini a{padding:6px 10px;flex:none}
+.remove{background:var(--dbg);color:var(--dtx);padding:6px 10px}
+.checkout{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.whatsapp{background:#1c9b5b;color:#fff}.clear{background:var(--chip);color:var(--chipText)}
+.note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px}
+footer{text-align:center;padding:22px;background:#172d46;color:#fff;margin-top:28px}
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shop{background:var(--card);border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 10px #0000000d}.si{font-size:30px}.sn{font-weight:700;font-size:14px;margin:6px 0 8px;min-height:36px;display:flex;align-items:center;justify-content:center}.shop .mini a{flex:1;padding:8px 4px}.sec{font-size:20px;margin:6px 0 10px}
+@media(max-width:520px){.hero h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛍️ My Shopping Mall</h1>
+  <div class="header-actions">
+    <button class="lang" onclick="toggleLanguage()" id="langBtn">English</button>
+    <button class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span id="cartLabel"></span> (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+<section class="hero">
+  <h2 id="heroTitle"></h2>
+  <p id="heroSub"></p>
+  <p id="bookCount" style="font-weight:700"></p>
+  <input id="search" type="search" oninput="renderAll()" aria-label="सामान या किताब खोजें">
+</section>
+<main>
+  <h2 class="sec" id="shopTitle"></h2>
+  <p class="note" id="shopSub" style="margin:0 0 12px"></p>
+  <section class="shops" id="shops"></section>
+  <h2 class="sec" id="bookTitle" style="margin-top:26px"></h2>
+  <div class="categories" id="categories"></div>
+  <section class="products" id="products"></section>
+  <section class="cart-panel" id="cart">
+    <h2 id="cartTitle"></h2>
+    <div id="cartItems"></div>
+    <div class="checkout">
+      <button class="whatsapp" id="shareBtn" onclick="shareList()"></button>
+      <button class="clear" id="clearBtn" onclick="clearList()"></button>
+    </div>
+    <p class="note" id="paymentNote"></p>
+  </section>
+</main>
+<footer>© 2026 My Shopping Mall</footer>
+<script>
+const raw = [
+ ["गोदान","Godaan","प्रेमचंद","Stories","🌾","Premchand"],
+ ["गबन","Gaban","प्रेमचंद","Stories","💍","Premchand"],
+ ["निर्मला","Nirmala","प्रेमचंद","Stories","📖","Premchand"],
+ ["मधुशाला","Madhushala","हरिवंशराय बच्चन","Stories","🖋️","Harivansh Rai Bachchan"],
+ ["चंद्रकांता","Chandrakanta","देवकीनंदन खत्री","Stories","🏰","Devaki Nandan Khatri"],
+ ["पंचतंत्र","Panchatantra","विष्णु शर्मा","Stories","🦊","Vishnu Sharma"],
+ ["गुनाहों का देवता","Gunaahon Ka Devta","धर्मवीर भारती","Stories","📕","Dharamvir Bharati"],
+ ["राग दरबारी","Raag Darbari","श्रीलाल शुक्ल","Stories","📗","Shrilal Shukla"],
+ ["तमस","Tamas","भीष्म साहनी","Stories","📙","Bhisham Sahni"],
+ ["The Alchemist","The Alchemist","Paulo Coelho","Stories","🏜️"],
+ ["Malgudi Days","Malgudi Days","R. K. Narayan","Stories","🚂"],
+ ["Rich Dad Poor Dad","Rich Dad Poor Dad","Robert Kiyosaki","Self","💰"],
+ ["Atomic Habits","Atomic Habits","James Clear","Self","⚛️"],
+ ["The Psychology of Money","The Psychology of Money","Morgan Housel","Self","🧠"],
+ ["अग्नि की उड़ान","Wings of Fire","ए. पी. जे. अब्दुल कलाम","Self","🚀","A. P. J. Abdul Kalam"],
+ ["Ikigai","Ikigai","Héctor García & Francesc Miralles","Self","🌸"],
+ ["Think and Grow Rich","Think and Grow Rich","Napoleon Hill","Self","💡"],
+ ["The Power of Your Subconscious Mind","The Power of Your Subconscious Mind","Joseph Murphy","Self","✨"],
+ ["How to Win Friends and Influence People","How to Win Friends and Influence People","Dale Carnegie","Self","🤝"],
+ ["The Monk Who Sold His Ferrari","The Monk Who Sold His Ferrari","Robin Sharma","Self","🧘"],
+ ["Sapiens","Sapiens","Yuval Noah Harari","Self","🌍"],
+ ["Lucent's General Knowledge","Lucent's General Knowledge","Dr. Binay Karna","Exam","📘"],
+ ["Objective General English","Objective General English","S. P. Bakshi","Exam","🔤"],
+ ["Quantitative Aptitude","Quantitative Aptitude","R. S. Aggarwal","Exam","🧮"],
+ ["Verbal & Non-Verbal Reasoning","Verbal & Non-Verbal Reasoning","R. S. Aggarwal","Exam","🧩"],
+ ["Indian Polity","Indian Polity","M. Laxmikanth","Exam","🏛️"],
+ ["Indian Economy","Indian Economy","Ramesh Singh","Exam","📊"],
+ ["A Brief History of Modern India","A Brief History of Modern India","Rajiv Ahir (Spectrum)","Exam","📜"],
+ ["Quantitative Aptitude for Competitive Examinations","Quantitative Aptitude for Competitive Examinations","Abhijit Guha","Exam","➗"],
+ ["Word Power Made Easy","Word Power Made Easy","Norman Lewis","Language","🔠"],
+ ["High School English Grammar & Composition","High School English Grammar & Composition","Wren & Martin","Language","✏️"],
+ ["English Grammar in Use","English Grammar in Use","Raymond Murphy","Language","📝"],
+ ["Practical English Usage","Practical English Usage","Michael Swan","Language","💬"],
+ ["Oxford Advanced Learner's Dictionary","Oxford Advanced Learner's Dictionary","A. S. Hornby","Language","📚"],
+ ["Concepts of Physics","Concepts of Physics","H. C. Verma","Study","🔭"],
+ ["Concise Inorganic Chemistry","Concise Inorganic Chemistry","J. D. Lee","Study","⚗️"],
+ ["Mathematics Class 12","Mathematics Class 12","R. D. Sharma","Study","📐"],
+ ["A Brief History of Time","A Brief History of Time","Stephen Hawking","Study","🌌"],
+ ["भारत की खोज","The Discovery of India","जवाहरलाल नेहरू","Study","🇮🇳","Jawaharlal Nehru"],
+ ["India After Gandhi","India After Gandhi","Ramachandra Guha","Study","🗳️"],
+ ["Certificate Physical and Human Geography","Certificate Physical and Human Geography","Goh Cheng Leong","Study","🗺️"],
+ ["रश्मिरथी","Rashmirathi","रामधारी सिंह दिनकर","Stories","🏹","Ramdhari Singh Dinkar"],
+ ["कामायनी","Kamayani","जयशंकर प्रसाद","Stories","🌄","Jaishankar Prasad"],
+ ["मैला आँचल","Maila Anchal","फणीश्वरनाथ रेणु","Stories","🌿","Phanishwarnath Renu"],
+ ["चित्रलेखा","Chitralekha","भगवतीचरण वर्मा","Stories","🪷","Bhagwati Charan Verma"],
+ ["रंगभूमि","Rangbhoomi","प्रेमचंद","Stories","🎭","Premchand"],
+ ["आपका बंटी","Aapka Bunty","मन्नू भंडारी","Stories","🧒","Mannu Bhandari"],
+ ["शेखर: एक जीवनी","Shekhar: Ek Jeevani","अज्ञेय","Stories","🖋️","Agyeya"],
+ ["Train to Pakistan","Train to Pakistan","Khushwant Singh","Stories","🚆"],
+ ["The God of Small Things","The God of Small Things","Arundhati Roy","Stories","🌧️"],
+ ["The White Tiger","The White Tiger","Aravind Adiga","Stories","🐅"],
+ ["The Guide","The Guide","R. K. Narayan","Stories","🧭"],
+ ["Five Point Someone","Five Point Someone","Chetan Bhagat","Stories","🎓"],
+ ["The Immortals of Meluha","The Immortals of Meluha","Amish Tripathi","Stories","🔱"],
+ ["Midnight's Children","Midnight's Children","Salman Rushdie","Stories","🌙"],
+ ["The Kite Runner","The Kite Runner","Khaled Hosseini","Stories","🪁"],
+ ["To Kill a Mockingbird","To Kill a Mockingbird","Harper Lee","Stories","🕊️"],
+ ["1984","1984","George Orwell","Stories","👁️"],
+ ["Animal Farm","Animal Farm","George Orwell","Stories","🐷"],
+ ["Harry Potter and the Philosopher's Stone","Harry Potter and the Philosopher's Stone","J. K. Rowling","Stories","⚡"],
+ ["The Little Prince","The Little Prince","Antoine de Saint-Exupéry","Stories","👑"],
+ ["Deep Work","Deep Work","Cal Newport","Self","🎯"],
+ ["The 7 Habits of Highly Effective People","The 7 Habits of Highly Effective People","Stephen R. Covey","Self","7️⃣"],
+ ["The Power of Now","The Power of Now","Eckhart Tolle","Self","⏳"],
+ ["Man's Search for Meaning","Man's Search for Meaning","Viktor E. Frankl","Self","🕯️"],
+ ["The 5 AM Club","The 5 AM Club","Robin Sharma","Self","🌅"],
+ ["Zero to One","Zero to One","Peter Thiel","Self","🚀"],
+ ["Ignited Minds","Ignited Minds","A. P. J. Abdul Kalam","Self","🔥"],
+ ["You Can Win","You Can Win","Shiv Khera","Self","🏆"],
+ ["The Richest Man in Babylon","The Richest Man in Babylon","George S. Clason","Self","🪙"],
+ ["Thinking, Fast and Slow","Thinking, Fast and Slow","Daniel Kahneman","Self","🧩"],
+ ["The Secret","The Secret","Rhonda Byrne","Self","🔮"],
+ ["Mindset","Mindset","Carol S. Dweck","Self","🌱"],
+ ["Indian Art and Culture","Indian Art and Culture","Nitin Singhania","Exam","🎨"],
+ ["Geography of India","Geography of India","Majid Husain","Exam","🧭"],
+ ["India's Struggle for Independence","India's Struggle for Independence","Bipan Chandra","Exam","🇮🇳"],
+ ["India's Ancient Past","India's Ancient Past","R. S. Sharma","Exam","🏺"],
+ ["Magical Book on Quicker Maths","Magical Book on Quicker Maths","M. Tyra","Exam","⚡"],
+ ["Fast Track Objective Arithmetic","Fast Track Objective Arithmetic","Rajesh Verma","Exam","🔢"],
+ ["Quantum CAT","Quantum CAT","Sarvesh K. Verma","Exam","📈"],
+ ["How to Prepare for Logical Reasoning for CAT","How to Prepare for Logical Reasoning for CAT","Arun Sharma","Exam","🧠"],
+ ["How to Prepare for Quantitative Aptitude for CAT","How to Prepare for Quantitative Aptitude for CAT","Arun Sharma","Exam","📉"],
+ ["Introduction to the Constitution of India","Introduction to the Constitution of India","D. D. Basu","Exam","⚖️"],
+ ["Common Errors in English","Common Errors in English","Abul Hashem","Language","❌"],
+ ["Understanding and Using English Grammar","Understanding and Using English Grammar","Betty Schrampfer Azar","Language","📖"],
+ ["Advanced Grammar in Use","Advanced Grammar in Use","Martin Hewings","Language","🎓"],
+ ["English Vocabulary in Use","English Vocabulary in Use","Michael McCarthy & Felicity O'Dell","Language","🔤"],
+ ["Spoken English: A Self-Learning Guide","Spoken English: A Self-Learning Guide","V. Sasikumar & P. V. Dhamija","Language","🗣️"],
+ ["Physical Chemistry","Physical Chemistry","N. Awasthi","Study","🧪"],
+ ["Organic Chemistry","Organic Chemistry","Morrison & Boyd","Study","⚗️"],
+ ["Fundamentals of Physics","Fundamentals of Physics","Halliday, Resnick & Walker","Study","⚛️"],
+ ["Campbell Biology","Campbell Biology","Lisa A. Urry et al.","Study","🧬"],
+ ["Trueman's Elementary Biology","Trueman's Elementary Biology","K. N. Bhatia & M. P. Tyagi","Study","🌿"],
+ ["Thomas' Calculus","Thomas' Calculus","George B. Thomas","Study","∫"],
+ ["Higher Engineering Mathematics","Higher Engineering Mathematics","B. S. Grewal","Study","📏"],
+ ["Let Us C","Let Us C","Yashavant Kanetkar","Study","💻"],
+ ["Introduction to Algorithms","Introduction to Algorithms","Cormen, Leiserson, Rivest & Stein","Study","🤖"],
+ ["Cosmos","Cosmos","Carl Sagan","Study","🪐"],
+ ["Differential Calculus","Differential Calculus","Amit M. Agarwal","Study","📐"],
+ ["Clean Code","Clean Code","Robert C. Martin","Study","🧹"]
+];
+const books = raw.map((r,i)=>({id:i+1,hi:r[0],en:r[1],ahi:r[2],aen:r[5]||r[2],cat:r[3],emoji:r[4]}));
+
+// Affiliate tracking is disabled until the owner adds a verified Associates ID.
+const covers = {Study:"linear-gradient(135deg,#cfe3f7,#9fc3ea)",Stories:"linear-gradient(135deg,#fde3c8,#f6b98a)",Language:"linear-gradient(135deg,#d8f0d6,#9ed39a)",Exam:"linear-gradient(135deg,#e8dcf7,#bda2e6)",Self:"linear-gradient(135deg,#fff1b8,#f2cf5b)"};
+const categories = ["All","Self","Stories","Exam","Language","Study"];
+const catHi = {All:"सभी",Study:"पढ़ाई",Stories:"कहानियाँ",Language:"भाषा",Exam:"परीक्षा",Self:"जीवन"};
+const shops = [
+ ["मोबाइल फोन","Mobile phones","📱"],["लैपटॉप","Laptops","💻"],["हेडफोन","Headphones","🎧"],["स्मार्टवॉच","Smartwatch","⌚"],
+ ["टीवी","Television","📺"],["फ्रिज","Refrigerator","🧊"],["वॉशिंग मशीन","Washing machine","🧺"],["एसी और कूलर","Air conditioner","❄️"],
+ ["पुरुषों के कपड़े","Men's clothing","👔"],["महिलाओं के कपड़े","Women's clothing","👗"],["बच्चों के कपड़े","Kids clothing","🧒"],["साड़ी","Saree","🥻"],
+ ["जूते","Shoes","👟"],["बैग","Bags","👜"],["घड़ी","Watches","🕰️"],["गहने","Jewellery","💍"],["चश्मे","Sunglasses","🕶️"],
+ ["किराना","Grocery","🛒"],["सूखे मेवे","Dry fruits","🥜"],["चाय और कॉफी","Tea and coffee","☕"],["मसाले","Spices","🌶️"],["स्नैक्स","Snacks","🍪"],
+ ["रसोई के उपकरण","Kitchen appliances","🍳"],["बर्तन","Cookware","🥘"],["घर की सजावट","Home decor","🏠"],["फर्नीचर","Furniture","🪑"],
+ ["चादर और तकिए","Bedsheets","🛏️"],["सफाई का सामान","Cleaning supplies","🧹"],["पर्सनल केयर","Personal care","🧴"],["ब्यूटी","Beauty products","💄"],
+ ["सेहत","Health and wellness","🌿"],["बेबी प्रोडक्ट्स","Baby products","🍼"],["खिलौने","Toys","🧸"],["खेल और फिटनेस","Sports and fitness","🏏"],
+ ["स्टेशनरी","Stationery","✏️"],["पालतू जानवर का सामान","Pet supplies","🐶"],["कार एक्सेसरीज़","Car accessories","🚗"],["औज़ार","Tools and hardware","🔧"],["पूजा का सामान","Puja items","🪔"]
+];
+const labels = {
+ hi:{shopTitle:"🧺 हर तरह का सामान खोजें",shopSub:"श्रेणी चुनें। Amazon या Flipkart पर उस सामान की खोज खुलेगी। ऑर्डर, भुगतान और डिलीवरी उन्हीं की वेबसाइट पर होगी।",bookTitle:"📚 किताबें",search:"किताब खोजें...",cart:"मेरी लिस्ट",cartTitle:"मेरी किताबों की लिस्ट",empty:"लिस्ट खाली है। पसंद की किताब जोड़ें।",add:"+ लिस्ट में जोड़ें",added:"✓ लिस्ट में है",remove:"हटाएँ",hero:"पूरे भारत की शॉपिंग, एक ही जगह!",sub:"मोबाइल, फैशन, किराना, इलेक्ट्रॉनिक्स, घर, किताबें और रोज़मर्रा का सामान खोजें।",count:n=>n+" किताबें + "+shops.length+" शॉपिंग श्रेणियाँ",share:"WhatsApp पर लिस्ट भेजें",clear:"लिस्ट खाली करें",none:"कोई किताब नहीं मिली।",shareHead:"मेरी किताबों की लिस्ट:",
+  note:"किताब खोजने के लिए Amazon या Flipkart खोलें। कीमत, उपलब्धता, भुगतान और डिलीवरी उनकी वेबसाइट पर जाँचें।",aff:" कोई खरीदारी इस ऐप में नहीं होती; ऑर्डर और भुगतान संबंधित वेबसाइट पर करें।"},
+ en:{shopTitle:"🧺 Find anything",shopSub:"Pick a category. A search opens on Amazon or Flipkart. Orders, payment and delivery happen on their websites.",bookTitle:"📚 Books",search:"Search books...",cart:"My List",cartTitle:"My book list",empty:"Your list is empty. Add books you like.",add:"+ Add to list",added:"✓ In list",remove:"Remove",hero:"Shopping from all over India, in one place!",sub:"Search mobiles, fashion, grocery, electronics, home, books and daily needs.",count:n=>n+" books + "+shops.length+" shopping categories",share:"Send list on WhatsApp",clear:"Clear list",none:"No books found.",shareHead:"My book list:",
+  note:"Search for books on Amazon or Flipkart. Check price, availability, payment and delivery on their websites.",aff:" Purchases and payments happen on the retailer website, not in this app."}
+};
+let english=false, activeCategory="All", list=[];
+try{const v=JSON.parse(localStorage.getItem("mbs_list")||"[]");if(Array.isArray(v))list=v.filter(id=>books.some(b=>b.id===id))}catch(e){}
+function save(){try{localStorage.setItem("mbs_list",JSON.stringify(list))}catch(e){}}
+const $=id=>document.getElementById(id), t=k=>labels[english?"en":"hi"][k];
+const title=b=>english?b.en:b.hi, desc=b=>english?b.aen:b.ahi;
+const q=b=>encodeURIComponent(title(b)+" "+desc(b));
+const amazon=b=>"https://www.amazon.in/s?k="+q(b);
+const flipkart=b=>"https://www.flipkart.com/search?q="+q(b);
+function renderCategories(){
+ $("categories").innerHTML=categories.map(c=>`<button class="${activeCategory===c?"active":""}" onclick="setCategory('${c}')">${english?c:catHi[c]}</button>`).join("");
+}
+function setCategory(c){activeCategory=c;renderCategories();renderProducts()}
+function renderProducts(){
+ const s=$("search").value.trim().toLowerCase();
+ const shown=books.filter(b=>(activeCategory==="All"||b.cat===activeCategory)&&(b.hi+" "+b.en+" "+b.ahi+" "+b.aen).toLowerCase().includes(s));
+ $("products").innerHTML=shown.map(b=>{const on=list.includes(b.id);
+  return `<article class="product"><div class="book-cover" style="background:${covers[b.cat]}"><span class="ce">${b.emoji}</span><h3>${title(b)}</h3></div><p class="book-desc">${desc(b)}</p><button class="add ${on?"on":""}" onclick="toggle(${b.id})">${on?t("added"):t("add")}</button><div class="buy-links"><a class="amazon-link" href="${amazon(b)}" target="_blank" rel="noopener sponsored">Amazon</a><a class="flipkart-link" href="${flipkart(b)}" target="_blank" rel="noopener">Flipkart</a></div></article>`}).join("")||`<p>${t("none")}</p>`;
+}
+function toggle(id){const i=list.indexOf(id);if(i<0)list.push(id);else list.splice(i,1);save();renderProducts();renderList()}
+function clearList(){list=[];save();renderProducts();renderList()}
+function renderList(){
+ $("cartCount").textContent=list.length;
+ $("cartItems").innerHTML=list.length?list.map(id=>{const b=books.find(x=>x.id===id);return `<div class="cart-row"><span>${b.emoji} ${title(b)}</span><span class="mini"><a class="amazon-link" href="${amazon(b)}" target="_blank" rel="noopener sponsored">Amazon</a><a class="flipkart-link" href="${flipkart(b)}" target="_blank" rel="noopener">Flipkart</a><button class="remove" onclick="toggle(${id})">${t("remove")}</button></span></div>`}).join(""):t("empty");
+ $("shareBtn").disabled=$("clearBtn").disabled=!list.length;
+}
+function shareList(){
+ if(!list.length)return;
+ const text=t("shareHead")+"\n"+list.map((id,i)=>(i+1)+". "+title(books.find(b=>b.id===id))).join("\n");
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+}
+function applyText(){
+ document.documentElement.lang=english?"en":"hi";
+ $("langBtn").textContent=english?"हिंदी":"English";
+ $("cartLabel").textContent=t("cart");$("shopTitle").textContent=t("shopTitle");$("shopSub").textContent=t("shopSub");$("bookTitle").textContent=t("bookTitle");$("heroTitle").textContent=t("hero");$("heroSub").textContent=t("sub");
+ $("bookCount").textContent=t("count")(books.length);$("search").placeholder=t("search");
+ $("cartTitle").textContent=t("cartTitle");$("shareBtn").textContent=t("share");$("clearBtn").textContent=t("clear");
+ $("paymentNote").textContent=t("note")+t("aff");
+}
+function renderShops(){
+ const term=$("search").value.trim().toLowerCase();
+ const shown=shops.filter(s=>(s[0]+" "+s[1]).toLowerCase().includes(term));
+ $("shops").innerHTML=shown.map(s=>{const k=encodeURIComponent(s[1]);return `<div class="shop"><div class="si">${s[2]}</div><div class="sn">${english?s[1]:s[0]}</div><div class="mini"><a class="amazon-link" href="https://www.amazon.in/s?k=${k}" target="_blank" rel="noopener">Amazon</a><a class="flipkart-link" href="https://www.flipkart.com/search?q=${k}" target="_blank" rel="noopener">Flipkart</a></div></div>`}).join("")||`<p>${english?"No shopping category found.":"कोई शॉपिंग श्रेणी नहीं मिली।"}</p>`;
+}
+function renderAll(){renderShops();renderProducts()}
+function toggleLanguage(){english=!english;applyText();renderAll();renderCategories();renderList()}
+applyText();renderAll();renderCategories();renderList();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
